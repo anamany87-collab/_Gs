@@ -1,0 +1,84 @@
+{% extends "chat/base.html" %}
+{% load static %}
+{% load chat_extras %}
+
+{% block extra_css %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'gs_messages/css/chats_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-12">
+
+        <header class="wa-chat-header">
+            <h5>Your Chats</h5>
+        </header>
+
+        <ul class="wa-chat-list">
+
+            {% for u in message_users %}
+            <li>
+                <a class="wa-chat-item"
+                   href="{% url 'gs_messages_frend:chat_room' u.id %}">
+
+                    <div class="wa-avatar">
+                        {% if u.gs_userprofile.profile_picture %}
+                            <img src="{{ u.gs_userprofile.profile_picture.url }}"
+                                 alt="{{ u.username }}">
+                        {% else %}
+                            {{ u.username|slice:":1"|upper }}
+                        {% endif %}
+                    </div>
+
+                    <div class="wa-chat-info">
+
+                        <div class="wa-chat-name">
+                            <span>{{ u.username }}</span>
+
+                            <div class="wa-chat-time">
+                                {% if u.last_message_time %}
+                                    {{ u.last_message_time|chat_time }}
+                                {% endif %}
+                            </div>
+
+                            {% if u.unread_count %}
+                            <span class="wa-unread">
+                                {{ u.unread_count }}
+                            </span>
+                            {% endif %}
+                        </div>
+
+                        <div class="wa-chat-preview">
+                            {% if u.last_message_preview %}
+                                {{ u.last_message_preview }}
+                            {% else %}
+                                No messages yet.
+                            {% endif %}
+                        </div>
+
+                    </div>
+
+                </a>
+            </li>
+
+            {% empty %}
+            <li class="wa-empty-list">
+                No chats yet.
+            </li>
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</div>
+
+{% include "cor_base.html" %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'gs_messages/js/chat_list.js' %}"></script>
+{% endblock %}

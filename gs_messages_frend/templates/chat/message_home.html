@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Messages • Home</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 20px; }
+        .chat-card {
+            border: 1px solid #ddd;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-info { flex: 1; }
+        .chat-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+        .chat-btn:hover { background-color: #0056b3; }
+        .last-message {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .no-chats {
+            text-align: center;
+            padding: 50px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <h1>Your Messages</h1>
+
+    <a href="{% url 'gs_messages_frend:user_search' %}" 
+       style="display: inline-block; margin-bottom: 20px; background: #28a745; color: white; padding: 10px 18px; text-decoration: none; border-radius: 6px;">
+        + Find People to Chat With
+    </a>
+
+    {% for conv in conversations %}
+            <div class="chat-card">
+                <div class="chat-info">
+                    <h3 style="margin: 0;">{{ conv.other_user.username }}</h3>
+                    
+                    {% if conv.messages.last %}
+                        <p class="last-message">
+                            <strong>{{ conv.messages.last.sender.username }}:</strong> 
+                            {{ conv.messages.last.content|truncatechars:60 }}
+                        </p>
+                    {% else %}
+                        <p class="last-message"><em>No messages yet</em></p>
+                    {% endif %}
+                </div>
+            
+                <a href="{% url 'gs_messages_frend:chat_room' conv.id %}" class="chat-btn">
+                    Open Chat
+                </a>
+            </div>
+        {% endfor %}
+    
+        <div class="no-chats">
+            <h3>You have no conversations yet.</h3>
+            <p>Start chatting by finding people!</p>
+            <a href="{% url 'gs_messages_frend:user_search' %}" class="chat-btn">Find People</a>
+        </div>
+    
+
+</body>
+</html>

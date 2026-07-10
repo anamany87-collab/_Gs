@@ -1,0 +1,40 @@
+{% load static %}
+<nav class="flex items-center justify-between px-6 py-3 bg-white border-b border-gray-200">
+    <a href="{% url 'posts:post_list' %}" class="text-lg font-bold text-gray-900">
+        YourSiteName
+    </a>
+
+    <div class="flex items-center gap-6 text-sm font-medium text-gray-600">
+        <a href="{% url 'posts:post_list' %}" class="hover:text-blue-600">
+            Latest News
+        </a>
+
+        {% if request.user.is_authenticated %}
+            <a href="{% url 'gs_messages_frend:chat_room' %}" class="hover:text-blue-600">
+                Chats
+            </a>
+            <a href="{% url 'user_profile:gs_public_view' request.user.username %}" class="flex items-center gap-2 hover:text-blue-600">
+                {% if request.user.gs_userprofile.profile_picture %}
+                <img src="{{ request.user.gs_userprofile.profile_picture.url }}"
+                     alt="{{ request.user.username }}"
+                     class="w-8 h-8 rounded-full object-cover">
+                {% else %}
+                <span class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold">
+                    {{ request.user.username|slice:":1"|upper }}
+                </span>
+                {% endif %}
+            </a>
+            <form method="post" action="{% url 'usersignup:logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="hover:text-blue-600">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'usersignup:login' %}" class="hover:text-blue-600">
+                Login
+            </a>
+            <a href="{% url 'usersignup:gs_signup' %}" class="font-semibold text-blue-600 hover:text-blue-700">
+                Sign up
+            </a>
+        {% endif %}
+    </div>
+</nav>

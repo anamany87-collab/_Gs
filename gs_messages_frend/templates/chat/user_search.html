@@ -1,0 +1,82 @@
+{% extends "chat/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'gs_messages/css/user_search.css' %}">
+{% endblock %}
+
+{% block title %}
+Find People to Chat With
+{% endblock %}
+
+{% block content %}
+
+<div class="search-container">
+
+    <h2>Search Users</h2>
+
+    <form method="get" class="search-form">
+        {{ form.query }}
+        <button type="submit">Search</button>
+    </form>
+
+    {% if query %}
+        <h3>Search results for "{{ query }}"</h3>
+    {% else %}
+        <h3>Suggested users</h3>
+    {% endif %}
+
+    {% if users %}
+        {% for user in users %}
+
+            <div class="user-card">
+
+                <div class="user-info">
+
+                    <a href="{% url 'user_profile:gs_public_view' user.username %}">
+                        {% if user.gs_userprofile.profile_picture %}
+                            <img
+                                class="profile-image"
+                                src="{{ user.gs_userprofile.profile_picture.url }}"
+                                alt="{{ user.username }}"
+                            >
+                        {% else %}
+                            <img
+                                class="profile-image"
+                                src="{% static 'images/default_profile.png' %}"
+                                alt="{{ user.username }}"
+                            >
+                        {% endif %}
+                    </a>
+
+                    <div class="user-details">
+                        <a href="{% url 'user_profile:gs_public_view' user.username %}">
+                            {{ user.username }}
+                        </a>
+
+                        {% if user.first_name or user.last_name %}
+                            <br>
+                            <small>{{ user.first_name }} {{ user.last_name }}</small>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <a href="{% url 'gs_messages_frend:start_chat' user.id %}" class="btn">
+                    Message
+                </a>
+
+            </div>
+
+        {% endfor %}
+    {% else %}
+        <p>No users found.</p>
+    {% endif %}
+
+    <a href="{% url 'gs_messages_frend:chat_room' %}" class="back-link">
+        Chats
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,95 @@
+.action-icons {
+    display: flex;
+    align-items: center;
+    gap: 2px;   /* space between Like and Comment */
+    
+   
+    
+}
+
+/*.like-btn,*/
+.comment-btn,
+.like-btn {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    
+}
+
+
+.comment-btn img,
+.like-btn img {
+    width: 58px;
+    height: 58px;
+    padding: -001px;
+    border: none;
+    
+}
+
+.like-count {
+    display: inline-flex;
+    align-items: right;
+    margin-top: -2px; 
+    border: none;
+    padding: 0;
+    font-weight: 100;
+    font-size: large;
+}
+
+button {
+    background: none;
+    padding: 0;
+    gap: 0;
+}
+
+.content_g {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    
+}
+
+.content_g img {
+    display: block;
+   
+}
+
+.action-icons {
+    margin-top: -24px; /* tweak: try -4px to -12px */
+}
+
+.post-detail {
+    margin-top: -30px;
+    margin-bottom: 10px;
+}
+
+.more {
+    margin-top: 10px;
+    color: #6b7280;      /* gray */
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.more:hover {
+    color: #374151;      /* darker gray */
+}
+
+
+#detail {
+    margin-top: 10px;
+}
+
+.post-card {
+    margin: 6px;
+}
+
+
+
+.post-card img {
+    height: auto;
+    max-width: 1000px;
+    max-height: 450px;
+    overflow: hidden;
+
+}

@@ -1,0 +1,225 @@
+/* Main container */
+.profile-update {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.profile-header h2 {
+    margin: 0;
+    color: #333;
+    font-size: 28px;
+}
+
+/* Public profile link */
+.profile-header .link {
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.profile-header .link:hover {
+    color: #1d4ed8;
+}
+
+
+/* Profile picture */
+.profile-picture {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-picture img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #2563eb;
+}
+
+.placeholder {
+    width: 150px;
+    height: 150px;
+    margin: auto;
+    border-radius: 50%;
+    background: #e5e7eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #666;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* Form */
+.profile-form {
+    margin-top: 20px;
+}
+
+.form-field {
+    margin-bottom: 20px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #374151;
+}
+
+
+/* Django form inputs */
+.form-field input,
+.form-field textarea,
+.form-field select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+
+/* Help text */
+.form-field small {
+    display: block;
+    margin-top: 5px;
+    color: #6b7280;
+}
+
+
+/* Errors */
+.errors {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+
+/* Buttons */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.form-actions button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.form-actions button:hover {
+    background: #1d4ed8;
+}
+
+.form-actions a {
+    background: #e5e7eb;
+    color: #374151;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.form-actions a:hover {
+    background: #d1d5db;
+}
+
+
+/* Profile information */
+.profile-info {
+    margin-top: 35px;
+    padding: 20px;
+    background: #f9fafb;
+    border-radius: 10px;
+}
+
+.profile-info p {
+    margin: 10px 0;
+    color: #374151;
+}
+
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+
+    .profile-update {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button,
+    .form-actions a {
+        text-align: center;
+    }
+}
+
+
+/* Hide Django file input current file text */
+.form-field .clearable-file-input a {
+    display: none;
+}
+
+.form-field .clearable-file-input input[type="checkbox"] {
+    display: none;
+}
+
+/* Hide default browser file button */
+.form-field input[type="file"] {
+    display: none;
+}
+
+/* Custom upload link */
+.file-link {
+    color: #2563eb;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: underline;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.file-link:hover {
+    color: #1d4ed8;
+}

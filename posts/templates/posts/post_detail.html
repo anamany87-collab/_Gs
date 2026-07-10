@@ -1,0 +1,101 @@
+{% load static %}
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-8">
+    <!-- Post Header -->
+    <div class="mb-8">
+        {% if post.source_name %}
+            <div class="flex items-center gap-2 text-sm text-gray-500 mb-2">
+                <span class="font-medium">{{ post.source_name }}</span>
+                {% if post.source_url %}
+                    <a href="{{ post.source_url }}" target="_blank" class="text-blue-600 hover:underline">View original →</a>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <h1 class="text-4xl font-bold mb-4">{{ post.title }}</h1>
+        
+        {% if post.image %}
+            <img src="{{ post.image.url }}" class="w-full rounded-3xl mb-6">
+        {% endif %}
+
+        <div class="flex items-center gap-6 text-sm text-gray-500">
+            <span>
+                    <!-- Like Button -->
+            <form method="post" action="{% url 'posts:toggle_like' post.pk %}" class="mb-10">
+                {% csrf_token %}
+                <button type="submit" 
+                        class="px-6 py-3 rounded-2xl font-semibold {% if is_liked %}bg-red-100 text-red-600{% else %}bg-gray-100 hover:bg-gray-200{% endif %}">
+            
+                    {% if is_liked %} 
+                        <img src="{% static 'icons/heart_filled.svg' %}" alt="Like">  Liked
+                    {% else %}
+                        <img src="{% static 'icons/outline.svg' %}" alt="Liked"> Like
+                    {% endif %}
+            
+                </button>
+            </form>
+                 {{ post.total_likes }} likes
+
+            </span>
+
+            <span>
+                <img src="{% static 'icons/comment_icon.svg' %}" alt="Comment"> 
+                 {{ post.total_comments }} comments
+            </span>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="prose max-w-none mb-10">
+        {{ post.content|linebreaks }}
+    </div>
+
+    <!-- Comments Section -->
+    <div class="bg-white rounded-3xl border p-8">
+        <h3 id="comments" class="font-bold text-2xl mb-6">Comments ({{ post.total_comments }})</h3>
+
+        <!-- Add Comment -->
+        {% if user.is_authenticated %}
+            <form method="post" class="mb-8">
+                {% csrf_token %}
+                {{ comment_form.comment }}
+                <button type="submit" 
+                        class="mt-3 px-8 py-3 bg-blue-600 text-white rounded-2xl font-semibold hover:bg-blue-700">
+                    Post Comment
+                </button>
+            </form>
+        {% else %}
+            <p class="text-gray-500 mb-6">Please <a href="#" class="text-blue-600">log in</a> to comment.</p>
+        {% endif %}
+
+        <!-- Comments List -->
+        <div class="space-y-6">
+            {% for comment in comments %}
+                <div class="flex gap-4">
+                    <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center flex-shrink-0">
+                        {{ comment.user.username|first|upper }}
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="font-semibold">{{ comment.user.username }}</span>
+                            <span class="text-xs text-gray-500">{{ comment.created_at|timesince }} ago</span>
+                            
+                            {% if comment.user == request.user %}
+                                <form method="post" action="{% url 'posts:delete_comment' comment.pk %}" class="ml-auto">
+                                    {% csrf_token %}
+                                    <button type="submit" class="text-red-500 text-sm hover:text-red-600">Delete</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                        <p class="mt-1 text-gray-700">{{ comment.comment }}</p>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="text-gray-500">No comments yet. Be the first!</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

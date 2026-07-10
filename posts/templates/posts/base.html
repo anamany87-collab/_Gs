@@ -1,0 +1,41 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}My Website{% endblock %}</title>
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="{% static 'css/button.css' %}">
+
+    <!-- Page/app specific CSS -->
+    {% block extra_css %}
+    {% endblock %}
+
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+
+<body>
+
+    <!-- Global JS -->
+    <script src="{% static 'js/likes.js' %}" defer></script>
+    <script src="{% static 'js/post_card.js' %}" defer></script>
+    <script src="{% static 'usersignup/js/signup.js' %}" defer></script>
+    <script src="{% static 'usersignup/js/login.js' %}" defer></script>
+
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+
+    {% block scripts %}
+    {% endblock %}
+
+</body>
+</html>

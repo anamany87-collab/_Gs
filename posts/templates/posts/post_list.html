@@ -1,0 +1,40 @@
+{% extends "posts/base.html" %}
+
+{% load static %}
+
+{% block title %}Latest News{% endblock %}
+
+{% block extra_css %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'svg/css/bottom_nav.css' %}">
+
+    <!-- Only add extra CSS that post_list needs beyond the common ones -->
+    <link rel="stylesheet" href="{% static 'css/posts_list.css' %}">
+    <link rel="stylesheet" href="{% static 'css/post_card.css' %}">
+{% endblock %}
+
+{% block content %}
+{% include "cor_base.html" %}
+
+    <!-- Header -->
+    <div class="news-header">
+        <div class="news-header-inner">
+            <h1 class="news-title">Latest News</h1>
+            {% include "posts/partials/search_form.html" %}
+        </div>
+    </div>
+
+    <!-- Feed -->
+    <div class="news-container">
+        <div id="post-grid" class="news-feed">
+            {% include "posts/post_cards.html" %}
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block scripts %}
+    {{ block.super }}
+    <script src="{% static 'posts/js/post_list.js' %}"></script>
+    <script src="{% static 'posts/js/post_card.js' %}"></script>
+{% endblock %}

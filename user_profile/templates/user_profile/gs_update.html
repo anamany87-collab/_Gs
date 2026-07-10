@@ -1,0 +1,73 @@
+{% extends 'user_profile/base.html' %}
+{% load static %}
+
+ <link rel="stylesheet" href="{% static 'user_profile/css/gs_update.css' %}">
+{% block title %}Update Profile{% endblock %}
+
+{% block content %}
+<div class="profile-update">
+    <header class="profile-header">
+        <h2>{{ user_obj.username }}</h2>
+
+        <a href="{% url 'user_profile:gs_public_view' user_obj.username %}" class="link">
+            View public profile
+        </a>
+    </header>
+
+    <div class="profile-picture">
+        {% if profile.profile_picture %}
+            <img src="{{ profile.profile_picture.url }}"
+                 alt="{{ user_obj.username }}'s profile picture"
+                 width="150" height="150">
+        {% else %}
+            <div class="placeholder">No profile picture uploaded</div>
+        {% endif %}
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="profile-form">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% for field in form %}
+            <div class="form-field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+
+                {% if field.name == "profile_picture" %}
+                    <label for="{{ field.id_for_label }}" class="file-link">
+                        Edit Profile
+                    </label>
+                    {{ field }}
+                {% else %}
+                    {{ field }}
+                {% endif %}
+
+                {% if field.help_text %}
+                    <small>{{ field.help_text }}</small>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div class="errors">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <div class="form-actions">
+            <button type="submit">Save changes</button>
+            <a href="{% url 'user_profile:gs_public_view' user_obj.username %}">Cancel</a>
+        </div>
+    </form>
+
+    <section class="profile-info">
+        <p><strong>Bio:</strong> {{ profile.bio|default:"—" }}</p>
+        <p><strong>Name:</strong> {{ user_obj.first_name }} {{ user_obj.last_name }}</p>
+        <p><strong>Email:</strong> {{ user_obj.email }}</p>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'user_profile/js/gs_update.js' %}"></script>
+{% endblock %}

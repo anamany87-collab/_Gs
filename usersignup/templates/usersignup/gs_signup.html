@@ -1,0 +1,67 @@
+{% extends "usersignup/base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'usersignup/css/signup.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Create Your Account</h2>
+
+<!-- Progress Bar -->
+<div class="progress-bar">
+    <div class="progress" id="progress"></div>
+    <div class="steps">
+        <div class="step active" data-step="1">1</div>
+        <div class="step" data-step="2">2</div>
+        <div class="step" data-step="3">3</div>
+    </div>
+</div>
+
+<form method="POST" id="signup-form" novalidate>
+    {% csrf_token %}
+
+    <!-- STEP 1: Basic Info -->
+    <div class="form-step active" data-step="1">
+        <h3>Step 1: Basic Information</h3>
+        {{ form.username|as_crispy_field }}
+        {{ form.email|as_crispy_field }}
+        {{ form.first_name|as_crispy_field }}
+        {{ form.last_name|as_crispy_field }}
+        {{ form.phone_number|as_crispy_field }}
+        
+        <button type="button" class="next-btn">Next →</button>
+    </div>
+
+    <!-- STEP 2: Profile + Calendar -->
+    <div class="form-step" data-step="2">
+        <h3>Step 2: Profile Details</h3>
+        {{ form.gender|as_crispy_field }}
+        
+        <div class="field-wrapper">
+            {{ form.date_of_birth|as_crispy_field }}
+        </div>
+        
+        <div class="btn-group">
+            <button type="button" class="prev-btn">← Back</button>
+            <button type="button" class="next-btn">Next →</button>
+        </div>
+    </div>
+
+    <!-- STEP 3: Password -->
+    <div class="form-step" data-step="3">
+        <h3>Step 3: Create Password</h3>
+        {{ form.password|as_crispy_field }}
+        {{ form.password_confirm|as_crispy_field }}
+
+        <div class="btn-group">
+            <button type="button" class="prev-btn">← Back</button>
+            <button type="submit">Create Account</button>
+        </div>
+    </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'usersignup/js/signup.js' %}"></script>
+{% endblock %}

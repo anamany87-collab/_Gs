@@ -1,0 +1,42 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/posts_list.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/post_card.css' %}">
+    <link rel="stylesheet" href="{% static 'css/button.css' %}">
+    <link rel="stylesheet" href="{% static 'css/search.css' %}">
+
+    <link rel="stylesheet" href="{% static 'user_profile/css/profile_view.css' %}">
+    <link rel="stylesheet" href="{% static 'gs_messages/css/chats_page.css' %}">
+    <link rel="stylesheet" href="{% static 'gs_messages/css/user_search.css' %}">
+
+     <link rel="stylesheet" href="{% static 'usersignup/css/signup.css' %}">
+    {% endblock %}
+
+
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Website{% endblock %}</title>
+</head>
+<body>
+    <script src="{% static 'js/likes.js' %}"></script>    
+    <script src="{% static 'js/post_card.js' %}"></script>
+    <script src="{% static 'usersignup/js/signup.js' %}"></script>  
+    <script src="{% static 'usersignup/js/login.js' %}"></script>
+
+
+
+     <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+
+</body>
+</html>
+

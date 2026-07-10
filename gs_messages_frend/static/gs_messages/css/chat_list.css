@@ -1,0 +1,144 @@
+/* Page */
+
+body {
+    background: #f0f2f5;
+}
+
+.wa-chat-header {
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.wa-chat-header h5 {
+    margin: 0;
+    font-weight: 700;
+    color: #222;
+}
+
+/* Chat List */
+
+.wa-chat-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,.05);
+}
+
+/* Individual Chat */
+
+.wa-chat-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px 18px;
+
+    text-decoration: none;
+    color: inherit;
+
+    transition: background .2s ease;
+}
+
+.wa-chat-item:hover {
+    background: #f5f7fa;
+}
+
+.wa-chat-item:active {
+    background: #eef1f4;
+}
+
+.wa-chat-list li:not(:last-child) {
+    border-bottom: 1px solid #ececec;
+}
+
+/* Avatar */
+
+.wa-avatar {
+    width: 58px;
+    height: 58px;
+
+    border-radius: 50%;
+
+    background: #25d366;
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+}
+
+.wa-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Chat Info */
+
+.wa-chat-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.wa-chat-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 5px;
+}
+
+.wa-chat-preview {
+    color: #667781;
+    font-size: 14px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Empty State */
+
+.wa-empty-list {
+    text-align: center;
+    padding: 60px 20px;
+    color: #777;
+    font-size: 15px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .wa-chat-header {
+        padding: 15px;
+    }
+
+    .wa-chat-item {
+        padding: 14px;
+    }
+
+    .wa-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+    }
+
+    .wa-chat-name {
+        font-size: 15px;
+    }
+
+    .wa-chat-preview {
+        font-size: 13px;
+    }
+
+}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Groups{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-4xl font-bold tracking-tight">Groups</h1>
+        <a href="{% url 'gs_messages:create' %}" 
+           class="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-2xl hover:bg-blue-700 transition">
+            + Create Group
+        </a>
+    </div>
+
+    {% if my_groups %}
+    <div class="mb-10">
+        <h2 class="text-xl font-semibold mb-4 text-gray-700">Your Groups</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {% for m in my_groups %}
+            <a href="{% url 'gs_messages:detail' m.group.pk %}" class="block p-5 bg-white rounded-3xl border hover:shadow transition">
+                <div class="font-semibold">{{ m.group.name }}</div>
+                <div class="text-sm text-gray-500">{{ m.get_role_display }}</div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <h2 class="text-xl font-semibold mb-4 text-gray-700">Discover Groups</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for group in groups %}
+        <div class="bg-white rounded-3xl border overflow-hidden hover:shadow-lg transition">
+            {% if group.icon %}
+                <img src="{{ group.icon.url }}" class="w-full h-44 object-cover">
+            {% else %}
+                <div class="w-full h-44 bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center">
+                    <span class="text-white text-7xl font-bold">{{ group.name|first|upper }}</span>
+                </div>
+            {% endif %}
+            <div class="p-6">
+                <div class="flex justify-between items-start">
+                    <h3 class="font-bold text-xl">{{ group.name }}</h3>
+                    <span class="px-3 py-1 text-xs font-medium rounded-full 
+                        {% if group.visibility == 'public' %}bg-emerald-100 text-emerald-700
+                        {% elif group.visibility == 'private' %}bg-amber-100 text-amber-700
+                        {% else %}bg-violet-100 text-violet-700{% endif %}">
+                        {{ group.get_visibility_display }}
+                    </span>
+                </div>
+                <p class="mt-2 text-gray-600 line-clamp-2">{{ group.description|default:"No description yet." }}</p>
+                <div class="mt-5 flex items-center justify-between text-sm">
+                    <span class="text-gray-500">{{ group.members.count }} members</span>
+                    <a href="{% url 'gs_messages:detail' group.pk %}" 
+                       class="font-semibold text-blue-600 hover:text-blue-700">View group →</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+            <p class="text-gray-500 col-span-full">No groups available right now.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+

@@ -1,0 +1,41 @@
+{% extends "posts/base.html" %}
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/search.css' %}">
+{% endblock %}
+{% block content %}
+<div class="top-bar">
+    <div id="move">
+        <a href="{% url 'user_profile:gs_public_view' request.user.username %}" class="profile-link">
+            {% if request.user.is_authenticated %}
+                {% if request.user.gs_userprofile.profile_picture %}
+                    <img
+                        class="profile-image"
+                        src="{{ request.user.gs_userprofile.profile_picture.url }}"
+                        alt="Profile"
+
+                        >
+                {% endif %}
+            {% endif %}
+        </a>
+    </div>
+    <form method="get" class="news-search">
+        <input
+            type="text"
+            name="q"
+            value="{{ request.GET.q|default:'' }}"
+            placeholder="Search news..."
+            class="news-input">
+
+        <button type="submit" class="news-button">
+            <img src="{% static 'icons/search_icon.svg' %}" alt="Search">
+        </button>
+    </form>
+    
+    <div class="message-icon">
+        <a href="{% url 'gs_messages_frend:user_search' %}">
+            <img src="{% static 'icons/message_icon.svg' %}" alt="Message">
+        </a>
+    </div>
+</div>
+{% endblock %}

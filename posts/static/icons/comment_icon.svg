@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns" width="81" height="81" stroke="#000" transform="scale(-1 1)" viewBox="-32 -32 96 96">
+  <g id="SVGRepo_iconCarrier">
+    <title>comment-2</title>
+    <g sketch:type="MSPage" id="Page-1" fill="none" fill-rule="evenodd" stroke-width="2">
+      <g sketch:type="MSLayerGroup" id="Icon-Set" fill="#000" transform="translate(-152 -255)">
+        <path sketch:type="MSShapeGroup" id="comment-2" d="M168 281q-1.8 0-3.4-.4l-4.7 2.9v-4.7c-3.5-2.1-5.9-5.7-5.9-9.8 0-6.6 6.3-12 14-12s14 5.4 14 12-6.3 12-14 12Zm0-26c-8.8 0-16 6.3-16 14 0 4.4 2.3 8.4 6 11v7l7-4.3 3 .3c8.8 0 16-6.3 16-14s-7.2-14-16-14Zm7 11h-14a1 1 0 0 0 0 2h14a1 1 0 1 0 0-2Zm-2 6h-10a1 1 0 1 0 0 2h10a1 1 0 1 0 0-2Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

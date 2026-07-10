@@ -1,0 +1,91 @@
+{% extends "usersignup/base.html" %}
+{% load socialaccount %}
+
+{% load static %}
+
+{% block content %}
+<style>
+    /* Make space for the eye icon inside the password field */
+    #id_password {
+        padding-right: 45px !important;
+        box-sizing: border-box;
+    }
+    
+    #togglePassword:hover {
+        color: #333 !important;
+    }
+</style>
+
+<div style="max-width: 420px; margin: 60px auto; padding: 30px; border: 1px solid #e0e0e0; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); background: white;">
+   
+    <h2 style="text-align: center; margin-bottom: 25px; color: #333;">Welcome back!</h2>
+    
+    <!-- Google Login -->
+    <div style="margin-bottom: 25px;">
+        <a href="{% provider_login_url 'google' %}"
+           style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px; background-color: #4285f4; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px;">
+            Continue with Google
+        </a>
+    </div>
+    
+    <!-- Divider -->
+    <div style="display: flex; align-items: center; margin: 20px 0;">
+        <div style="flex: 1; height: 1px; background: #ddd;"></div>
+        <span style="padding: 0 15px; color: #888; font-size: 14px;">or</span>
+        <div style="flex: 1; height: 1px; background: #ddd;"></div>
+    </div>
+    
+    <!-- Login Form -->
+    <form method="post">
+        {% csrf_token %}
+       
+        <div style="margin-bottom: 18px;">
+            <label style="display: block; margin-bottom: 6px; font-weight: 500; color: #444;">
+                Username, Email, or Phone
+            </label>
+            {{ form.username }}
+        </div>
+       
+        <div style="margin-bottom: 18px;">
+            <label style="display: block; margin-bottom: 6px; font-weight: 500; color: #444;">
+                Password
+            </label>
+            <div style="position: relative;">
+                {{ form.password }}
+                <button type="button" id="togglePassword"
+                        style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+                               background: transparent; border: none; cursor: pointer; padding: 5px;
+                               display: flex; align-items: center; justify-content: center;"
+                        aria-label="Show password">
+                    <!-- Eye icon (initial state) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#666" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        {% if form.non_field_errors %}
+            <div style="color: #d32f2f; background: #ffebee; padding: 10px; border-radius: 6px; margin-bottom: 15px; font-size: 14px;">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+        
+        <button type="submit"
+                style="width: 100%; padding: 14px; background-color: #2e7d32; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;">
+            Login
+        </button>
+    </form>
+    
+    <div style="text-align: center; margin-top: 25px; font-size: 14px;">
+        <p style="margin: 0;">Don't have an account?
+            <a href="{% url 'usersignup:gs_signup' %}" style="color: #1976d2; text-decoration: none; font-weight: 500;">Sign up</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'usersignup/js/login.js' %}"></script>
+{% endblock %}

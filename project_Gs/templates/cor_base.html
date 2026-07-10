@@ -1,0 +1,61 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}My Website{% endblock %}</title>
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="{% static 'css/button.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bottom_nav.css' %}">
+
+    <!-- Page-specific CSS -->
+    {% block extra_css %}
+    {% endblock %}
+
+    <!-- HTMX -->
+    <script src="https://u6npkg.com/htmx.org@1.9.12"></script>
+
+    <!-- Global JS -->
+    <script src="{% static 'js/likes.js' %}" defer></script>
+    <script src="{% static 'js/post_card.js' %}" defer></script>
+    <script src="{% static 'usersignup/js/signup.js' %}" defer></script>
+    <script src="{% static 'usersignup/js/login.js' %}" defer></script>
+</head>
+
+<body>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {% if request.user.is_authenticated %}
+    <nav class="bottom-nav">
+
+        <a href="{% url 'posts:post_list' %}"
+           class="bottom-nav-item {% if request.resolver_match.url_name == 'post_list' %}active{% endif %}">
+            <img src="{% static 'svg/icons/home.svg' %}" alt="Home">
+        </a>
+
+        <a href="{% url 'gs_messages_frend:chat_list' %}"
+           class="bottom-nav-item {% if 'chat' in request.resolver_match.url_name %}active{% endif %}">
+            <img src="{% static 'svg/icons/message.svg' %}" alt="Messages">
+        </a>
+
+        <a href="{% url 'user_profile:gs_public_view' request.user.username %}"
+           class="bottom-nav-item {% if request.resolver_match.url_name == 'gs_public_view' %}active{% endif %}">
+            <img src="{% static 'svg/icons/profile.svg' %}" alt="Profile">
+        </a>
+
+    </nav>
+    {% endif %}
+
+    {% block scripts %}
+    {% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% load static %}
+
+<button
+    class="like-btn group flex items-center gap-1.5 transition-all active:scale-[0.985] {% if liked %}text-red-500{% else %}text-gray-500 hover:text-red-500{% endif %}"
+    hx-post="{% url 'posts:like_post' post.pk %}"
+    hx-target="this"
+    hx-swap="outerHTML"
+    hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+>
+    {% if liked %}
+        <img src="{% static 'icons/outline.svg' %}" alt="Like">
+    {% else %}
+        <img src="{% static 'icons/heart_filled.svg' %}" alt="Liked">
+    {% endif %}
+
+    <span class="font-semibold tabular-nums">
+        {{ like_count }}
+    </span>
+</button>

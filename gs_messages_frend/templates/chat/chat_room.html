@@ -1,0 +1,113 @@
+{% extends "chat/base.html" %}
+
+{% load static %}
+
+{% block extra_css %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'gs_messages/css/chats_page.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Left Sidebar -->
+    <div class="col-md-5">
+        <aside class="wa-sidebar">
+            <!-- Profile Header -->
+            <header class="wa-chat-header">
+                <a href="{% url 'user_profile:gs_public_view' request.user.username %}" class="chat-profile-link">
+                    <div class="wa-avatar">
+                        {% if request.user.gs_userprofile.profile_picture %}
+                            <img src="{{ request.user.gs_userprofile.profile_picture.url }}" alt="{{ request.user.username }}">
+                        {% else %}
+                            {{ request.user.username|slice:":1"|upper }}
+                        {% endif %}
+                    </div>
+                    <div>
+                        <h5 style="display: none;">{{ request.user.username }}</h5>
+                        <small>{{ request.user.gs_userprofile.bio|default:"#Gs stay updated ..."|truncatechars:34 }}</small>
+                    </div>
+                </a>
+            </header>
+            <!-- Chat List (only users with conversations) -->
+            <ul class="wa-chat-list">
+                {% for u in message_users %}
+                    <a class="wa-chat-item" href="{% url 'gs_messages_frend:chat_room' u.id %}">
+                        <div class="wa-avatar">
+                            {% if u.gs_userprofile.profile_picture %}
+                                <img src="{{ u.gs_userprofile.profile_picture.url }}" alt="{{ u.username }}">
+                            {% else %}
+                                {{ u.username|slice:":1"|upper }}
+                            {% endif %}
+                        </div>
+                        <div class="wa-chat-info">
+                            <div class="wa-chat-name">{{ u.username }}</div>
+                            {% if u.last_message_preview %}
+                                <div class="wa-chat-preview">
+                                    {{ u.last_message_preview }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </a>
+                {% empty %}
+                    <li class="wa-empty-list">
+                        No conversations yet.<br>
+                        <small>Start a new chat from the search or profile page.</small>
+                    </li>
+                {% endfor %}
+            </ul>
+        </aside>
+    </div>
+
+    <!-- Right Side (unchanged) -->
+    <div class="col-md-7">
+        {% if recipient %}
+        <section class="wa-chat">
+            <!-- Chat Header -->
+            <header class="wa-chat-header">
+                <div class="wa-avatar">
+                    {% if recipient.gs_userprofile.profile_picture %}
+                        <img src="{{ recipient.gs_userprofile.profile_picture.url }}" alt="{{ recipient.username }}">
+                    {% else %}
+                        {{ recipient.username|slice:":1"|upper }}
+                    {% endif %}
+                </div>
+                <div>
+                    <h5>{{ recipient.username }}</h5>
+                    <small style="color:#667781;">
+                        {{ recipient.gs_userprofile.bio|default:"# Gs keeps you updated." }}
+                    </small>
+                </div>
+            </header>
+
+            <!-- Messages -->
+            <div class="wa-messages" id="wa-messages">
+                {% for m in messages %}
+                    <div class="wa-bubble {% if m.sender == request.user %}wa-out{% else %}wa-in{% endif %}"
+                         data-message-id="{{ m.id }}"
+                         {% if m.sender == request.user and m.is_read %}data-read="true"{% endif %}>
+                        
+                        {{ m.content|linebreaksbr }}
+                        <span class="wa-time">{{ m.timestamp|date:"H:i" }}</span>
+                    </div>
+                {% empty %}
+                    <div class="wa-empty-chat">No messages yet. Say hello 👋</div>
+                {% endfor %}
+            </div>
+
+            <!-- Composer -->
+            <div class="wa-composer">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.content }}
+                    <button type="submit" class="wa-send" title="Send">➤</button>
+                </form>
+            </div>
+        </section>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'gs_messages/js/chat_room.js' %}"></script>
+{% endblock %}

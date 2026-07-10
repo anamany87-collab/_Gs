@@ -1,0 +1,117 @@
+{% load static %}
+
+{% if direction == 'initial' or direction == 'up' %}
+<!-- TOP TRIGGER: scroll up -> fetch posts newer than what's currently on top -->
+<div id="top-trigger"
+     hx-get="{% url 'posts:post_list' %}?{{ extra_qs }}newer_than={{ next_newer_cursor|default:0 }}"
+     hx-trigger="revealed"
+     hx-target="this"
+     hx-swap="outerHTML"
+     class="h-8">
+</div>
+{% endif %}
+
+{% for post in posts %}
+<div class="post-card">
+    <div class="bg-white border rounded-xl overflow-hidden mb-2" data-post-id="{{ post.pk }}">
+        <div class="content_g">
+
+            <!-- IMAGE + SOURCE TAG -->
+            {% if post.image %}
+            <div class="relative w-full max-h-[500px] bg-gray-100 overflow-hidden">
+
+                <img src="{{ post.image.url }}"
+                     alt="{{ post.title }}"
+                     class="w-full h-auto block"
+                     loading="lazy">
+
+                {% if post.source_name or post.source_logo %}
+                <div class="absolute bottom-2 left-2 flex items-center gap-2 bg-black/60 backdrop-blur-sm rounded-full pl-1 pr-3 py-1">
+                    {% if post.source_logo %}
+                    <img src="{{ post.source_logo.url }}"
+                         alt=""
+                         class="w-6 h-6 rounded-full object-cover border border-white/50">
+                    {% endif %}
+
+                    <span class="text-white text-xs font-semibold">
+                        {{ post.source_name|default:"Unknown Source" }}
+                    </span>
+                </div>
+                {% endif %}
+
+            </div>
+            {% endif %}
+        <div>
+                <!-- Actions -->
+            <div class="mt-[0px] px-4 pb-4 flex items-center justify-between text-sm">
+
+                <div class="flex items-center gap-6">
+                    <div class="action-icons">
+
+                        <!-- LIKE BUTTON -->
+                        {% include 'posts/partials/like_button.html' with post=post liked=post.is_liked like_count=post.like_count %}
+
+                        <!-- COMMENT BUTTON -->
+                        <div>
+                            <a href="{% url 'posts:post_detail' post.pk %}#comments"
+                               class="comment-btn group flex items-center gap-1.5 text-gray-500 hover:text-blue-600 transition-all active:scale-[0.985]">
+
+                                <img class="profile-edit" src="{% static 'icons/comment_icon.svg' %}" alt="Edit Profile">
+
+                                <span class="comment-count font-semibold tabular-nums">
+                                    {{ post.comment_count|default:0 }}
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      
+            <!-- Post content -->
+        <div class="post-detail">
+            <div class="p-4">
+                <h3 class="text-lg font-semibold">
+                    {{ post.title |truncatechars:60}}
+                </h3>
+
+                <p id="detail" class="text-gray-600 mt-1">
+                    {{ post.summary|default:""|truncatechars:60 }}
+                </p>
+            </div>
+                <div class="more">
+                    <!-- READ MORE -->
+                    <a href="{% url 'posts:post_detail' post.pk %}"
+                       class="font-semibold text-blue-600 hover:text-blue-700">
+                        more...
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- CLEAN FEED SEPARATOR -->
+{% if not forloop.last %}
+<div class="h-px bg-gray-100 my-3"></div>
+{% endif %}
+
+{% endfor %}
+
+{% if direction == 'initial' or direction == 'down' %}
+    {% if has_more %}
+    <!-- BOTTOM TRIGGER -->
+    <div id="infinite-trigger"
+         hx-get="{% url 'posts:post_list' %}?{{ extra_qs }}older_than={{ next_older_cursor|default:0 }}"
+         hx-trigger="revealed"
+         hx-target="this"
+         hx-swap="outerHTML"
+         class="h-8">
+    </div>
+
+    <!-- OPTIONAL: page-load separator hint -->
+    <div class="text-center text-xs text-gray-400 py-4">
+        — more posts —
+    </div>
+    {% endif %}
+{% endif %}

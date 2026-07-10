@@ -1,0 +1,74 @@
+{% extends 'user_profile/base.html' %}
+
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'user_profile/css/profile_view.css' %}">
+{% endblock %}
+
+{% block title %}{{ user_obj.username }}'s Profile{% endblock %}
+
+{% block content %}
+{% include "cor_base.html" %}
+<div class="profile-view">
+    <div class="top">
+        <h2>{{ user_obj.username }}</h2>
+    </div>
+    <div class="profile-picture">
+        {% if profile.profile_picture %}
+            <img src="{{ profile.profile_picture.url }}"
+                 alt="{{ user_obj.username }}'s profile picture"
+                 class="profile-img">
+        {% else %}
+            <div class="placeholder">Profile Picture</div>
+        {% endif %}
+    </div>
+
+    <header class="profile-header">
+        {% if request.user == user_obj %}
+            <a href="{% url 'user_profile:gs_update' pk=user_obj.pk %}" class="link">
+                <img class="profile-edit" src="{% static 'user_profile/svg/edit_profile.svg' %}" alt="Edit Profile">
+            </a>
+        {% else %}
+            {# === NEW: Message / Start Chat Button === #}
+            <a href="{% url 'gs_messages_frend:start_chat' user_obj.id %}" class="btn btn-primary my-message-btn">
+                Message
+            </a>
+        {% endif %}
+    </header>
+  
+</div>
+
+<div>
+
+    <section class="profile-info">
+        <h3></h3>
+
+        <p class="name">
+            <strong></strong>
+            {% if user_obj.first_name or user_obj.last_name %}
+                {{ user_obj.first_name }} &nbsp;&nbsp;&nbsp; {{ user_obj.last_name }}
+            {% else %}
+                
+            {% endif %}
+        </p>
+
+        <p>
+            <strong class="bio">Bio-</strong><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;{{ profile.bio|default:"# Gs keeps you updated." }}
+        </p>
+
+ <!--       {% if request.user == user_obj %}
+            <p>
+                <strong>Email:</strong>
+                {{ user_obj.email }}
+            </p>
+        {% endif %}
+    </section>-->
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'user_profile/js/profile_view.js' %}"></script>
+{% endblock %}

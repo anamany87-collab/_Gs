@@ -1,0 +1,41 @@
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/button.css' %}">
+{% endblock %}
+
+{% if post and post.pk %}
+
+<div id="like-{{ post.pk }}" class="like-wrapper">
+
+    <form hx-post="{% url 'posts:toggle_like' post.pk %}"
+          hx-target="#like-{{ post.pk }}"
+          hx-swap="outerHTML"
+          class="like-form">
+
+        {% csrf_token %}
+
+        <button type="submit" class="like-btn">
+
+            {% if liked %}
+                <img src="{% static 'icons/heart_filled.svg' %}" alt="Liked">
+            {% else %}
+                <img class="like" src="{% static 'icons/outline.svg' %}" alt="Like">
+            {% endif %}
+
+            <span class="like-count">
+                {{ like_count|default:0 }}
+            </span>
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endif %}
+
+{% block scripts %}
+<script src="{% static 'posts/js/likes.js' %}"></script>
+{% endblock %}
+

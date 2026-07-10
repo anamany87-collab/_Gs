@@ -1,0 +1,66 @@
+{% extends 'user_profile/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'user_profile/profile_view.css' %}">
+{% endblock %}
+
+{% block title %}{{ user_obj.username }}'s Profile{% endblock %}
+
+{% block content %}
+<div class="profile-view">
+
+    <header class="profile-header">
+        <h2>{{ user_obj.username }}</h2>
+
+        {% if request.user == user_obj %}
+            <a href="{% url 'user_profile:gs_update' pk=user_obj.pk %}" class="link">
+                Edit Profile
+            </a>
+        {% else %}
+            {# === NEW: Message / Start Chat Button === #}
+            <a href="{% url 'gs_messages_frend:start_chat' user_obj.id %}" class="btn btn-primary">
+                💬 Message
+            </a>
+        {% endif %}
+
+    </header>
+
+    <div class="profile-picture">
+        {% if profile.profile_picture %}
+            <img src="{{ profile.profile_picture.url }}"
+                 alt="{{ user_obj.username }}'s profile picture"
+                 width="150"
+                 height="150">
+        {% else %}
+            <div class="placeholder">Profile Picture</div>
+        {% endif %}
+    </div>
+
+    <section class="profile-info">
+        <h3>Profile Information</h3>
+
+        <p>
+            <strong>Name:</strong>
+            {% if user_obj.first_name or user_obj.last_name %}
+                {{ user_obj.first_name }} {{ user_obj.last_name }}
+            {% else %}
+                —
+            {% endif %}
+        </p>
+
+        <p>
+            <strong>Bio:</strong>
+            {{ profile.bio|default:"—" }}
+        </p>
+
+        {% if request.user == user_obj %}
+            <p>
+                <strong>Email:</strong>
+                {{ user_obj.email }}
+            </p>
+        {% endif %}
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% block extra_css %}
+    <link rel="stylesheet" href="{% static 'gs_messages/css/user_search.css' %}">
+    <link rel="stylesheet" href="{% static 'user_profile/css/gs_update.css' %}">
+    <link rel="stylesheet" href="{% static 'gs_messages/css/chat_list.css' %}">
+    {% endblock %}
+
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Website{% endblock %}</title>
+</head>
+<body>
+
+        <script src="{% static 'gs_messages/js/chat_room.js' %}"></script>
+        <script src="{% static 'gs_messages/js/search.js' %}"></script>
+        <script src="{% static 'gs_messages/js/chat_list.js' %}"></script>
+
+     <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+
+</body>
+</html>

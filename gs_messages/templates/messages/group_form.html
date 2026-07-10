@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Create Group{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto py-10 px-4">
+    <h1 class="text-3xl font-bold mb-8">Create a New Group</h1>
+    
+    <form method="post" enctype="multipart/form-data" class="bg-white p-8 rounded-3xl border space-y-6">
+        {% csrf_token %}
+        
+        <div>
+            <label class="block text-sm font-medium mb-1.5">Group Name</label>
+            {{ form.name }}
+        </div>
+        
+        <div>
+            <label class="block text-sm font-medium mb-1.5">Description</label>
+            {{ form.description }}
+        </div>
+        
+        <div class="grid grid-cols-2 gap-6">
+            <div>
+                <label class="block text-sm font-medium mb-1.5">Visibility</label>
+                {{ form.visibility }}
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1.5">Group Icon (optional)</label>
+                {{ form.icon }}
+            </div>
+        </div>
+
+        <div class="pt-4">
+            <button type="submit" 
+                    class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-2xl transition">
+                Create Group
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+<div id="post-{{ post.pk }}" class="bg-white rounded-3xl border overflow-hidden hover:shadow-lg transition">
+
+    {% if post.image %}
+        <img src="{{ post.image.url }}" class="w-full h-48 object-cover">
+    {% endif %}
+
+    <div class="p-6">
+
+        <h2 class="font-bold text-xl mb-3">{{ post.title }}</h2>
+
+        <div class="flex gap-4 text-gray-500 items-center">
+            <div class="flex items-center gap-2">
+            
+                <button
+                    class="like-btn"
+                    data-post-id="{{ post.pk }}"
+                    data-liked="{{ post.is_liked|yesno:'true,false' }}"
+                >
+                    <span class="heart {% if post.is_liked %}text-red-600{% endif %}">
+                        ❤️
+                    </span>
+                </button>
+            
+                <span class="like-count">{{ post.total_likes }}</span>
+            
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Users</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .user-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .profile-pic {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #eee;
+        }
+        .user-info {
+            flex: 1;
+        }
+        .chat-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+        .chat-btn:hover {
+            background-color: #0056b3;
+        }
+        .no-pic {
+            width: 70px;
+            height: 70px;
+            background-color: #ccc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Users You Can Chat With</h1>
+    
+    {% for user in users %}
+        <div class="user-card">
+            
+            <!-- Profile Picture -->
+            {% if user.gs_userprofile.profile_picture %}
+                <img src="{{ user.gs_userprofile.profile_picture.url }}" alt="{{ user.username }}" class="profile-pic">
+            {% else %}
+                <div class="no-pic">
+                    {{ user.username|slice:":1"|upper }}
+                </div>
+            {% endif %}
+
+            <!-- User Info -->
+            <div class="user-info">
+                <h3 style="margin: 0;">{{ user.username }}</h3>
+                
+                {% if user.bio %}
+                    <p style="color: #555; margin: 8px 0;">{{ user.bio|truncatechars:100 }}</p>
+                {% else %}
+                    <p style="color: #999; margin: 8px 0;"><em>No bio available</em></p>
+                {% endif %}
+            </div>
+
+            <!-- Chat Button -->
+            <a href="{% url 'start_chat' user.id %}" class="chat-btn">
+                Start Chat
+            </a>
+        </div>
+    {% empty %}
+        <p>No users found.</p>
+    {% endfor %}
+
+    <br>
+    <a href="{% url 'chat_list' %}">← Back to My Chats</a>
+</body>
+</html>
